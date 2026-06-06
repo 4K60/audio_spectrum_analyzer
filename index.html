@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>오디오 스펙트럼 분석기 및 시각화 도구</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container_box">
+    <section class="analyzer_section">
+        <h1>1. 오디오 스펙트럼 분석기</h1>
+
+        <div class="field_group">
+            <label for="audio_file_analyzer">MP3 파일 업로드</label>
+            <input type="file" id="audio_file_analyzer" accept="audio/mp3, audio/wav, audio/ogg">
+        </div>
+
+        <div class="row_layout">
+            <div class="field_group">
+                <label for="min_freq">최소 주파수 (Hz)</label>
+                <input type="number" id="min_freq" value="20" min="0" max="23999">
+                <div class="input_info">비주얼라이저의 왼쪽 부분입니다. 20~30 사이 값을 추천합니다.</div>
+            </div>
+            <div class="field_group">
+                <label for="max_freq">최대 주파수 (Hz)</label>
+                <input type="number" id="max_freq" value="1000" min="1" max="24000">
+                <div class="input_info">비주얼라이저의 오른쪽 부분입니다. 250~1000 사이 값을 추천합니다.</div>
+            </div>
+        </div>
+
+        <div class="row_layout">
+            <div class="field_group">
+                <label for="num_bins">분할 개수</label>
+                <input type="number" id="num_bins" value="101" min="1" max="1024">
+                <div class="input_info">샘플의 개수입니다. 32개, 64개, 128개 등 시도해 보세요.</div>
+            </div>
+            <div class="field_group">
+                <label for="min_db">최저 데시벨 (dB)</label>
+                <input type="number" id="min_db" value="-60" max="-10" min="-120">
+                <div class="input_info">인식 가능한 제일 작은 소리의 크기입니다. -75~-50 사이 값을 추천합니다.</div>
+            </div>
+        </div>
+
+        <button id="start_btn" class="calc_btn">분석 시작</button>
+        <div class="start_info_text">
+           분석이 끝나면 .csv 파일이 자동으로 다운로드됩니다.
+        </div>
+
+        <div id="status_box">대기 중...</div>
+    </section>
+
+    <hr class="section_divider">
+
+    <section class="visualizer_section">
+        <h1>2. 오디오 스펙트럼 미리보기<br></h1>
+
+        <div class="field_group">
+            <label for="csv_file">분석한 .csv 파일 업로드</label>
+            <input type="file" id="csv_file" accept=".csv">
+        </div>
+
+        <div class="field_group">
+            <label for="audio_file_visualizer">원본 오디오 파일 업로드</label>
+            <input type="file" id="audio_file_visualizer" accept="audio/mp3, audio/wav, audio/ogg">
+        </div>
+
+        <audio id="audio_player" controls></audio>
+        <div id="status_text" class="status_message">파일을 업로드해 주세요.</div>
+
+        <canvas id="visualizer_canvas" width="800" height="300"></canvas>
+
+        <div class="control_header">샘플 범위 선택</div>
+        <div class="trimmer_container">
+            <div id="start_label" class="trimmer_label">-</div>
+            <div class="slider_wrapper">
+                <div class="track_bg"></div>
+                <input type="range" id="from_slider" min="1" max="100" value="1" disabled>
+                <input type="range" id="to_slider" min="1" max="100" value="100" disabled>
+            </div>
+            <div id="end_label" class="trimmer_label">-</div>
+        </div>
+    </section>
+</div>
+
+<script src="script.js" defer></script>
+</body>
+</html>
